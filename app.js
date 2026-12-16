@@ -1,39 +1,64 @@
-const toast = document.querySelector("#toast");
-
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
-  window.setTimeout(() => toast.classList.remove("show"), 2800);
-}
-
-// Use the visitor's device-local date and time zone instead of a hard-coded date.
-function renderLocalDate() {
-  const dateElement = document.querySelector("#currentDate");
-  if (!dateElement) return;
-
-  const now = new Date();
-  const weekday = new Intl.DateTimeFormat("zh-CN", {
-    weekday: "long",
-    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
-  }).format(now);
-  const date = new Intl.DateTimeFormat("zh-CN", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
-  }).format(now);
-
-  dateElement.textContent = `${weekday} · ${date}`;
-}
-
-renderLocalDate();
-
-document.querySelector("#startButton")?.addEventListener("click", () => {
-  showToast("训练已开始，专注 24 分钟。");
-});
-document.querySelector("#reminderButton")?.addEventListener("click", () => {
-  showToast("已进入脱稿讲述训练。");
-});
-document.querySelector("#focusButton")?.addEventListener("click", () => {
-  showToast("专注模式已准备好。");
-});
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+const STORAGE = { records: "expression-lab-records-v2", ideas: "expression-lab-ideas-v2", drafts: "expression-lab-drafts-v2" };
+const steps = [
+  {name:"观点组织",en:"THINK",intro:"先把脑海里的想法整理成一个站得住的观点。不要急着追求漂亮表达，先追求真实、具体、有逻辑。",prompt:"用一句话说出你的核心立场，再补充 2 至 3 个理由。至少加入一个具体例子，并想一想可能存在的反方观点。",example:"示范结构：我的判断是……\n理由一：……\n理由二：……\n举个例子：……\n我也意识到，这个判断可能受到……的限制。",placeholder:"我的核心观点是……\n理由一……\n理由二……\n一个具体例子……"},
+  {name:"文字提纲",en:"OUTLINE",intro:"把刚才的想法变成一条听众容易跟上的路线。提纲不是完整文章，而是提醒自己下一步说什么。",prompt:"尝试用「开头提出问题 - 主体展开两到三个层次 - 结尾回到核心判断」组织内容。每一部分只保留关键词。",example:"开头：从一个常见现象切入，提出问题。\n主体：先解释原因，再给出例子，补充另一面。\n结尾：回到自己的判断，提出一个值得继续思考的问题。",placeholder:"开头：……\n第一层：……\n第二层：……\n结尾：……"},
+  {name:"口语表达",en:"SPEAK",intro:"把书面提纲翻译成你平时真正会说的话。想象你正在向一个聪明但不了解背景的朋友解释。",prompt:"控制在 2 至 3 分钟。少用长句和抽象名词；允许停顿、举例和自我修正。试着把「首先、其次、综上所述」换成自然的衔接。",example:"书面表达：信息获取渠道的丰富并不必然促进个体认知能力提升。\n口语表达：现在我们能接触到的信息确实更多了，但这不代表我们就更会思考了。",placeholder:"把你的提纲改写成自然说话的版本……"},
+  {name:"脱稿讲述",en:"SPEAK FREE",intro:"最后一步，把完整稿件放到一边。只留下几个关键词，按自己的逻辑讲出来。卡住时不要立刻重来，尝试换一种说法继续。",prompt:"先看一眼关键词，然后合上稿件讲 1 至 2 分钟。讲完后记录：有没有偏离主题？有没有具体例子？听众能否复述你的核心观点？",example:"脱稿提示卡：\n① 我的判断是什么？\n② 最重要的两个理由？\n③ 一个能让人记住的例子？\n④ 我想让听众带走什么？",placeholder:"记录这次脱稿讲述的关键词、实际表现或讲述后的回忆……"}
+];
+const topics = [
+ {title:"在信息越来越容易获得的时代，独立思考反而更难了吗？",desc:"我们拥有搜索、推荐和生成式 AI，却也更容易被现成答案包围。本周试着辨认：哪些判断真正来自自己？",tags:["独立思考","信息判断","认知习惯"],question:"一个人怎样判断，自己是在独立思考，还是只是在重复自己认同的信息？"},
+ {title:"一个人应该优先选择稳定，还是选择能让自己快速成长的环境？",desc:"稳定带来确定性，变化带来可能性。试着把短期安全感、长期能力和现实成本放在同一张桌面上讨论。",tags:["成长选择","风险判断","长期主义"],question:"如果一份工作很稳定，却让你停止成长，你会如何判断去留？"},
+ {title:"表达能力强的人，真的更容易获得机会吗？",desc:"表达影响观点被理解的方式，但表达能力与真实能力并不总是同步。本周讨论表达的价值、边界和责任。",tags:["表达能力","沟通","机会"],question:"表达能力究竟是在放大一个人的能力，还是也可能掩盖能力的不足？"},
+ {title:"当 AI 能完成越来越多工作，人最值得培养的能力是什么？",desc:"从知识记忆到判断、审美、协作与行动，哪些能力会变得更稀缺？试着提出自己的排序和理由。",tags:["人工智能","未来能力","判断力"],question:"如果 AI 能快速给出答案，人还应该把时间花在哪里？"},
+ {title:"努力和方法，哪一个更能决定一个人的长期成长？",desc:"努力让人持续投入，方法影响投入能否转化为结果。试着区分勤奋、有效行动和反馈机制。",tags:["学习方法","执行力","反馈"],question:"当一个人很努力却进步缓慢，应该先改变努力程度还是改变方法？"},
+ {title:"我们应该如何判断一件事值不值得长期坚持？",desc:"坚持有时是复利，有时也可能是沉没成本。讨论目标、反馈、机会成本与退出机制。",tags:["坚持","决策","机会成本"],question:"什么时候应该咬牙坚持，什么时候应该及时止损？"}
+];
+function read(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{return []}}
+function write(key,value){localStorage.setItem(key,JSON.stringify(value))}
+let records=read(STORAGE.records), ideas=read(STORAGE.ideas), drafts=read(STORAGE.drafts);
+let currentStep=0, timerDuration=180, timerRemaining=180, timerId=null, timerRunning=false, activeFilter="all";
+let toastTimeout;
+function showToast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove("show"),2600)}
+function localDateKey(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return y+"-"+m+"-"+d}
+function startOfWeek(date){const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d}
+function getTopic(){const start=new Date(2026,11,14);const now=new Date();const weeks=Math.max(0,Math.floor((startOfWeek(now)-startOfWeek(start))/(7*86400000)));return topics[weeks%topics.length]}
+function renderDate(){const now=new Date();$("#currentDate").textContent=new Intl.DateTimeFormat("zh-CN",{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(now)}
+function renderTopic(){const t=getTopic();$("#topicTitle").textContent=t.title;$("#topicDesc").textContent=t.desc;$("#dailyQuestion").textContent=t.question;$("#topicIndex").textContent="WEEK "+String(Math.floor((startOfWeek(new Date())-startOfWeek(new Date(2026,11,14)))/(7*86400000))+1).padStart(2,"0")+" · 本周思考";$("#topicIndex").hidden=false;$("#topicTitle").dataset.topic=t.title;$("#topicDesc").dataset.question=t.question;const tags=$(".topic-tags");tags.innerHTML=t.tags.map(x=>"<span># "+escapeHTML(x)+"</span>").join("")}
+function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function uniqueDays(list){return [...new Set(list.map(x=>x.date).filter(Boolean))].sort()}
+function calculateStreak(){const days=uniqueDays(records);if(!days.length)return 0;let cursor=new Date();let key=localDateKey(cursor);if(!days.includes(key)){cursor.setDate(cursor.getDate()-1);key=localDateKey(cursor);if(!days.includes(key))return 0}let count=0;while(days.includes(key)){count++;cursor.setDate(cursor.getDate()-1);key=localDateKey(cursor)}return count}
+function renderStats(){const days=uniqueDays(records);const monday=localDateKey(startOfWeek(new Date()));const week=records.filter(r=>r.date>=monday);const stageSet=new Set(week.map(r=>r.step));$("#totalCount").innerHTML=records.length+' <em>次</em>';$("#streakCount").innerHTML=calculateStreak()+' <em>天</em>';$("#weekCount").innerHTML=stageSet.size+' <em>/ 4 阶段</em>';$("#draftCount").innerHTML=drafts.length+' <em>篇</em>';steps.forEach((s,i)=>{const done=week.some(r=>r.step===i);const el=$("#stepStatus"+i);el.textContent=done?"本周已完成":"待开始";el.closest(".step-card").classList.toggle("done",done)})}
+function renderProgress(){const now=new Date(),monday=startOfWeek(now);const days=["一","二","三","四","五","六","日"];const counts=days.map((_,i)=>{const d=new Date(monday);d.setDate(d.getDate()+i);const key=localDateKey(d);return records.filter(r=>r.date===key).length});const max=Math.max(1,...counts);$("#weekBars").innerHTML=counts.map((n,i)=>{const d=new Date(monday);d.setDate(d.getDate()+i);return '<div class="day-bar"><div class="bar-track"><div class="bar-fill '+(localDateKey(d)===localDateKey()?"active":"")+'" style="height:'+(n?Math.max(12,n/max*100):0)+'%"></div></div><span>'+days[i]+'</span></div>'}).join("");const recent=records.filter(r=>{const diff=(new Date(localDateKey())-new Date(r.date))/86400000;return diff>=0&&diff<7}).length;$("#recentCount").innerHTML=recent+' <em>次练习</em>';$("#progressHint").textContent=records.length?"继续保持节奏，稳定练习比偶尔突击更重要。":"完成第一次练习后，这里会出现你的训练轨迹。"}
+function renderRecords(){const sorted=[...records].sort((a,b)=>b.createdAt-a.createdAt);$("#recordTotal").textContent=records.length+" 条记录";if(!sorted.length){$("#recordList").className="empty-records";$("#recordList").innerHTML='<span>✎</span><strong>你的第一条练习记录，等待在这里出现。</strong><p>完成任意一个阶段，保存练习内容即可留下记录。</p>';return}$("#recordList").className="";$("#recordList").innerHTML=sorted.slice(0,8).map(r=>'<article class="record-item"><div><strong>'+escapeHTML(steps[r.step]?.name||"表达练习")+'</strong><p>'+escapeHTML(r.text||"已完成练习，未填写文字稿。")+'</p></div><div class="record-meta">'+escapeHTML(r.date)+'<div class="record-actions"><button data-record-edit="'+r.id+'">查看 / 编辑</button><button data-record-delete="'+r.id+'">删除</button></div></div></article>').join("")}
+function renderIdeas(){const visible=ideas.filter(i=>activeFilter==="all"||i.status===activeFilter);$("#ideaCount").textContent=ideas.length+" 个选题";$$(".filter-tabs button").forEach(b=>b.classList.toggle("active",b.dataset.filter===activeFilter));if(!visible.length){$("#ideaGrid").innerHTML='<div class="idea-empty">这里将收纳你从训练中生长出来的选题。点击「添加选题」记录第一条灵感。</div>';return}$("#ideaGrid").innerHTML=visible.map(i=>'<article class="idea-card"><span class="pill">'+escapeHTML(i.status)+'</span><h4>'+escapeHTML(i.title)+'</h4><p>'+escapeHTML(i.note||"暂未添加补充说明")+'</p><div class="idea-card-foot"><select data-idea-status="'+i.id+'"><option '+(i.status==="想法"?"selected":"")+'>想法</option><option '+(i.status==="待创作"?"selected":"")+'>待创作</option><option '+(i.status==="已完成"?"selected":"")+'>已完成</option></select><button data-idea-delete="'+i.id+'">删除 ×</button></div></article>').join("")}
+function renderAll(){renderStats();renderProgress();renderRecords();renderIdeas()}
+function openPractice(index,existing=null){currentStep=index;const s=steps[index];$("#modalEyebrow").textContent="STEP 0"+(index+1)+" · "+s.en;$("#modalTitle").textContent=s.name;$("#modalIntro").textContent=s.intro;$("#modalPrompt").textContent=s.prompt;$("#modalExample").textContent=s.example;$("#practiceText").placeholder=s.placeholder;$("#practiceText").value=existing?.text||"";$("#audioLink").value=existing?.audio||"";$("#reflection").value=existing?.reflection||"";["Clarity","Natural","Confidence"].forEach(k=>{const v=existing?.ratings?.[k.toLowerCase()]||3;$("#rating"+k).value=v;$("#rating"+k+"Value").textContent=v+"/5"});$("#savePractice").dataset.editId=existing?.id||"";$("#practiceModal").classList.add("open");$("#practiceModal").setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
+function closeModal(backdrop){backdrop.classList.remove("open");backdrop.setAttribute("aria-hidden","true");if(!$(".modal-backdrop.open"))document.body.style.overflow=""}
+function savePractice(){const text=$("#practiceText").value.trim(),audio=$("#audioLink").value.trim(),reflection=$("#reflection").value.trim();if(!text&&!audio){showToast("先写一点练习内容，或添加录音链接再保存。");return}const id=$("#savePractice").dataset.editId;const item={id:id||String(Date.now()),step:currentStep,text,audio,reflection,ratings:{clarity:+$("#ratingClarity").value,natural:+$("#ratingNatural").value,confidence:+$("#ratingConfidence").value},date:id?(records.find(r=>r.id===id)?.date||localDateKey()):localDateKey(),createdAt:id?(records.find(r=>r.id===id)?.createdAt||Date.now()):Date.now()};if(id)records=records.map(r=>r.id===id?item:r);else records.push(item);write(STORAGE.records,records);if(text){const d={id:item.id,title:steps[currentStep].name+" · "+getTopic().title,text,updatedAt:Date.now()};drafts=[d,...drafts.filter(x=>x.id!==d.id)];write(STORAGE.drafts,drafts)}closeModal($("#practiceModal"));renderAll();showToast(id?"练习记录已更新。":"已保存！每一次练习都在积累。")}
+function updateTimer(){const m=String(Math.floor(timerRemaining/60)).padStart(2,"0"),s=String(timerRemaining%60).padStart(2,"0");$("#timerDisplay").textContent=m+":"+s}
+function stopTimer(){clearInterval(timerId);timerId=null;timerRunning=false;$("#timerToggle").textContent="开始计时"}
+function toggleTimer(){if(timerRunning){stopTimer();return}if(timerRemaining<=0)timerRemaining=timerDuration;timerRunning=true;$("#timerToggle").textContent="暂停";timerId=setInterval(()=>{timerRemaining--;updateTimer();if(timerRemaining<=0){stopTimer();showToast("计时结束，记得保存刚才的表达练习。");}},1000)}
+function resetTimer(){stopTimer();timerRemaining=timerDuration;updateTimer()}
+function addIdea(){const title=$("#ideaTitle").value.trim();if(!title){showToast("先给这条灵感起个标题。");return}ideas.unshift({id:String(Date.now()),title,note:$("#ideaNote").value.trim(),status:$("#ideaStatus").value,createdAt:Date.now()});write(STORAGE.ideas,ideas);$("#ideaTitle").value="";$("#ideaNote").value="";$("#ideaStatus").value="想法";closeModal($("#ideaModal"));renderIdeas();renderStats();showToast("选题已收入仓库。")}
+function exportData(){const data={exportedAt:new Date().toISOString(),records,ideas,drafts};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="表达训练场-我的记录-"+localDateKey()+".json";a.click();URL.revokeObjectURL(url);showToast("记录已导出为 JSON 文件。")}
+function setFocus(){document.body.classList.toggle("focus-mode");showToast(document.body.classList.contains("focus-mode")?"已进入专注模式，再点一次即可退出。":"已退出专注模式。")}
+renderDate();renderTopic();renderAll();updateTimer();
+$$(".step-card").forEach(card=>card.addEventListener("click",()=>openPractice(+card.dataset.step)));
+$("#startTopic").addEventListener("click",()=>openPractice(0));
+$("#promptStart").addEventListener("click",()=>openPractice(0));
+$("#savePractice").addEventListener("click",savePractice);
+$("#addIdea").addEventListener("click",()=>{$("#ideaModal").classList.add("open");$("#ideaModal").setAttribute("aria-hidden","false");document.body.style.overflow="hidden"});
+$("#saveIdea").addEventListener("click",addIdea);
+$$("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.closest(".modal-backdrop"))));
+$$(".modal-backdrop").forEach(b=>b.addEventListener("click",e=>{if(e.target===b)closeModal(b)}));
+["Clarity","Natural","Confidence"].forEach(k=>$("#rating"+k).addEventListener("input",e=>$("#rating"+k+"Value").textContent=e.target.value+"/5"));
+$$(".timer-presets button").forEach(b=>b.addEventListener("click",()=>{stopTimer();$$(".timer-presets button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");timerDuration=+b.dataset.minutes*60;timerRemaining=timerDuration;updateTimer()}));
+$("#timerToggle").addEventListener("click",toggleTimer);$("#timerReset").addEventListener("click",resetTimer);$("#focusButton").addEventListener("click",setFocus);$("#exportData").addEventListener("click",exportData);
+$$(".filter-tabs button").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;renderIdeas()}));
+$("#recordList").addEventListener("click",e=>{const edit=e.target.closest("[data-record-edit]"),del=e.target.closest("[data-record-delete]");if(edit){const r=records.find(x=>x.id===edit.dataset.recordEdit);if(r)openPractice(r.step,r)}if(del){records=records.filter(x=>x.id!==del.dataset.recordDelete);write(STORAGE.records,records);drafts=drafts.filter(x=>x.id!==del.dataset.recordDelete);write(STORAGE.drafts,drafts);renderAll();showToast("已删除这条练习记录。")}});
+$("#ideaGrid").addEventListener("change",e=>{const sel=e.target.closest("[data-idea-status]");if(sel){const idea=ideas.find(x=>x.id===sel.dataset.ideaStatus);if(idea){idea.status=sel.value;write(STORAGE.ideas,ideas);renderIdeas()}}});
+$("#ideaGrid").addEventListener("click",e=>{const del=e.target.closest("[data-idea-delete]");if(del){ideas=ideas.filter(x=>x.id!==del.dataset.ideaDelete);write(STORAGE.ideas,ideas);renderIdeas();renderStats();showToast("选题已删除。")}});
+$$(".nav-item").forEach(a=>a.addEventListener("click",()=>{$$(".nav-item").forEach(x=>x.classList.remove("active"));a.classList.add("active")}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$$(".modal-backdrop.open").forEach(closeModal);if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();setFocus()}});
