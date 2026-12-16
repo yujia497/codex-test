@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>练习场 · 训练平台</title>
-  <meta name="description" content="专注、清晰、可持续的个人训练平台" />
+  <title>表达训练场</title>
+  <meta name="description" content="专注、清晰、可持续的口头表达训练平台" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">✦</span><span>练习场</span></a>
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>表达训练场</span></a>
       <nav class="nav">
         <a class="nav-item active" href="#dashboard"><span>⌂</span>总览</a>
         <a class="nav-item" href="#sessions"><span>◒</span>训练计划</a>
@@ -23,7 +23,7 @@
       <div class="sidebar-footer"><div class="avatar">Y</div><div><strong>Yujia</strong><small>个人训练者</small></div><button class="icon-button" aria-label="设置">⚙</button></div>
     </aside>
     <main class="main-content" id="dashboard">
-      <header class="topbar"><div><p class="eyebrow">周一 · 12月14日</p><h1>保持节奏，继续训练。</h1></div><button class="ghost-button" id="focusButton">专注模式 <span>⌘ K</span></button></header>
+      <header class="topbar"><div><p class="eyebrow" id="currentDate">正在读取日期…</p><h1>保持节奏，继续训练。</h1></div><button class="ghost-button" id="focusButton">专注模式 <span>⌘ K</span></button></header>
       <section class="hero-card">
         <div><div class="eyebrow light">今日训练</div><h2>把重要的事，练成稳定的能力。</h2><p>完成一个小目标，积累可见的进步。</p><button class="primary-button" id="startButton">开始今日训练 <span>→</span></button></div>
         <div class="hero-orbit"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">24<br><small>分钟</small></div></div>
@@ -35,8 +35,8 @@
         <article class="module-card accent-teal"><div class="module-icon">⌘</div><span class="tag">创作</span><h4>灵感落地</h4><p>把一个想法推进成可交付作品。</p><div class="card-meta"><span>30 分钟</span><span>↗ 中级</span></div></article>
       </section>
       <section class="lower-grid">
-        <div class="panel" id="progress"><div class="panel-head"><div><p class="eyebrow">训练记录</p><h3>本周进度</h3></div><span class="streak">✦ 4 天连续</span></div><div class="chart"><div class="chart-labels"><span>12/08</span><span>12/14</span></div><div class="bars"><i style="height:42%"></i><i style="height:65%"></i><i style="height:32%"></i><i style="height:78%"></i><i style="height:56%"></i><i style="height:91%"></i><i class="today" style="height:70%"></i></div></div></div>
-        <div class="panel" id="library"><div class="panel-head"><div><p class="eyebrow">下一步</p><h3>训练提醒</h3></div><span class="dot"></span></div><div class="reminder"><span class="reminder-icon">◷</span><div><strong>完成一次脱稿讲述</strong><p>今天还有 1 项训练待完成</p></div><button class="small-button" id="reminderButton">开始</button></div></div>
+        <div class="panel" id="progress"><div class="panel-head"><div><p class="eyebrow">训练记录</p><h3>本周进度</h3></div><span class="streak" id="streakLabel">尚无训练记录</span></div><div class="chart"><div class="chart-empty" id="chartEmpty">完成第一次练习后，这里会显示你的真实训练记录。</div></div></div>
+        <div class="panel" id="library"><div class="panel-head"><div><p class="eyebrow">下一步</p><h3>训练提醒</h3></div><span class="dot"></span></div><div class="reminder"><span class="reminder-icon">◷</span><div><strong>完成一次脱稿讲述</strong><p>从 1 分钟自由表达开始</p></div><button class="small-button" id="reminderButton">开始</button></div></div>
       </section>
     </main>
   </div>
