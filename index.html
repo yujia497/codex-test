@@ -1,46 +1,97 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>表达训练场</title>
-  <meta name="description" content="专注、清晰、可持续的口头表达训练平台" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7fb"><title>表达训练场 · 把想法说清楚</title>
+<meta name="description" content="从观点组织到脱稿讲述，循序渐进地训练口头表达能力。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">✦</span><span>表达训练场</span></a>
-      <nav class="nav">
-        <a class="nav-item active" href="#dashboard"><span>⌂</span>总览</a>
-        <a class="nav-item" href="#sessions"><span>◒</span>训练计划</a>
-        <a class="nav-item" href="#library"><span>▦</span>题库</a>
-        <a class="nav-item" href="#progress"><span>↗</span>进度分析</a>
-      </nav>
-      <div class="sidebar-footer"><div class="avatar">Y</div><div><strong>Yujia</strong><small>个人训练者</small></div><button class="icon-button" aria-label="设置">⚙</button></div>
-    </aside>
-    <main class="main-content" id="dashboard">
-      <header class="topbar"><div><p class="eyebrow" id="currentDate">正在读取日期…</p><h1>保持节奏，继续训练。</h1></div><button class="ghost-button" id="focusButton">专注模式 <span>⌘ K</span></button></header>
-      <section class="hero-card">
-        <div><div class="eyebrow light">今日训练</div><h2>把重要的事，练成稳定的能力。</h2><p>完成一个小目标，积累可见的进步。</p><button class="primary-button" id="startButton">开始今日训练 <span>→</span></button></div>
-        <div class="hero-orbit"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">24<br><small>分钟</small></div></div>
-      </section>
-      <section class="section-head" id="sessions"><div><p class="eyebrow">训练模块</p><h3>选择今天的练习</h3></div><a href="#library">查看全部 →</a></section>
-      <section class="module-grid">
-        <article class="module-card accent-purple"><div class="module-icon">⌁</div><span class="tag">表达</span><h4>观点组织</h4><p>练习从观点到论据的清晰表达。</p><div class="card-meta"><span>15 分钟</span><span>↗ 初级</span></div></article>
-        <article class="module-card accent-orange"><div class="module-icon">◉</div><span class="tag">思辨</span><h4>反方论证</h4><p>从不同角度检验你的判断。</p><div class="card-meta"><span>20 分钟</span><span>↗ 中级</span></div></article>
-        <article class="module-card accent-teal"><div class="module-icon">⌘</div><span class="tag">创作</span><h4>灵感落地</h4><p>把一个想法推进成可交付作品。</p><div class="card-meta"><span>30 分钟</span><span>↗ 中级</span></div></article>
-      </section>
-      <section class="lower-grid">
-        <div class="panel" id="progress"><div class="panel-head"><div><p class="eyebrow">训练记录</p><h3>本周进度</h3></div><span class="streak" id="streakLabel">尚无训练记录</span></div><div class="chart"><div class="chart-empty" id="chartEmpty">完成第一次练习后，这里会显示你的真实训练记录。</div></div></div>
-        <div class="panel" id="library"><div class="panel-head"><div><p class="eyebrow">下一步</p><h3>训练提醒</h3></div><span class="dot"></span></div><div class="reminder"><span class="reminder-icon">◷</span><div><strong>完成一次脱稿讲述</strong><p>从 1 分钟自由表达开始</p></div><button class="small-button" id="reminderButton">开始</button></div></div>
-      </section>
-    </main>
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="#dashboard"><span class="brand-symbol">✳</span><span>表达训练场<small>YOUR VOICE, YOUR IDEAS</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <nav class="nav">
+    <a class="nav-item active" href="#dashboard"><span>⌂</span>训练总览</a>
+    <a class="nav-item" href="#weekly"><span>◷</span>本周主题</a>
+    <a class="nav-item" href="#practice"><span>◈</span>四阶训练</a>
+    <a class="nav-item" href="#library"><span>▤</span>选题仓库</a>
+    <a class="nav-item" href="#records"><span>↗</span>成长记录</a>
+  </nav>
+  <div class="sidebar-note"><div class="note-icon">✦</div><strong>小步迭代</strong><p>不追求一次说得完美，只让下一次比上一次更清楚。</p></div>
+  <div class="sidebar-footer"><div class="avatar">Y</div><div><strong>个人训练者</strong><small>持续表达，持续生长</small></div><span class="online-dot"></span></div>
+</aside>
+<main class="main-content" id="dashboard">
+<header class="topbar">
+  <div><p class="eyebrow" id="currentDate">正在读取日期…</p><h1>把想法说清楚。<span class="heading-mark">✳</span></h1><p class="subheading">表达不是天赋测试，而是一项可以拆解、练习和积累的能力。</p></div>
+  <div class="top-actions"><button class="icon-btn" id="focusButton" title="专注模式">◐</button><button class="profile-chip"><span class="avatar small">Y</span><span>我的训练</span></button></div>
+</header>
+<section class="hero-card" id="weekly">
+  <div class="hero-copy">
+    <div class="hero-kicker"><span class="live-dot"></span> WEEKLY THINKING · 本周讨论主题</div>
+    <p class="topic-index">WEEK 01 <span>·</span> 观点与行动</p>
+    <h2 id="topicTitle">在信息越来越容易获得的时代，独立思考反而更难了吗？</h2>
+    <p class="topic-desc" id="topicDesc">我们拥有搜索、推荐和生成式 AI，却也更容易被现成答案包围。本周试着辨认：哪些判断真正来自自己？</p>
+    <div class="topic-tags"><span># 独立思考</span><span># 信息判断</span><span># 认知习惯</span></div>
+    <button class="hero-button" id="startTopic">开始本周训练 <span>↗</span></button>
   </div>
-  <div class="toast" id="toast">训练已开始，专注 24 分钟。</div>
-  <script src="app.js"></script>
-</body>
-</html>
+  <div class="hero-art" aria-hidden="true"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-orb">IDEA<br><b>01</b></div><span class="art-star star-a">✳</span><span class="art-star star-b">✦</span><span class="art-caption">THINK<br>OUT LOUD</span></div>
+</section>
+<section class="stats-row">
+  <div class="stat-card"><span class="stat-icon violet">◷</span><div><small>累计训练</small><strong id="totalCount">0 <em>次</em></strong></div><span class="stat-foot">每一次都算数</span></div>
+  <div class="stat-card"><span class="stat-icon peach">✳</span><div><small>连续练习</small><strong id="streakCount">0 <em>天</em></strong></div><span class="stat-foot">从今天开始积累</span></div>
+  <div class="stat-card"><span class="stat-icon mint">↗</span><div><small>本周完成</small><strong id="weekCount">0 <em>/ 4 阶段</em></strong></div><span class="stat-foot">循序渐进，不赶进度</span></div>
+  <div class="stat-card"><span class="stat-icon yellow">✎</span><div><small>内容草稿</small><strong id="draftCount">0 <em>篇</em></strong></div><span class="stat-foot">让练习沉淀为作品</span></div>
+</section>
+<section class="section-block" id="practice">
+  <div class="section-title"><div><p class="eyebrow">THE PRACTICE PATH</p><h3>四阶表达训练</h3><p class="section-desc">从想清楚，到写下来，再到说出来，最后尝试脱稿表达。</p></div><span class="section-side">建议每周完成一轮 <b>→</b></span></div>
+  <div class="steps-grid">
+    <button class="step-card step-one" data-step="0"><div class="step-top"><span class="step-number">01</span><span class="step-status" id="stepStatus0">待开始</span></div><div class="step-illustration">◎</div><h4>观点组织</h4><p>明确立场，找到理由，补充事实或例子。</p><div class="step-bottom"><span>建立表达骨架</span><b>约 5 分钟 ↗</b></div></button>
+    <button class="step-card step-two" data-step="1"><div class="step-top"><span class="step-number">02</span><span class="step-status" id="stepStatus1">待开始</span></div><div class="step-illustration">▤</div><h4>文字提纲</h4><p>把观点整理成开头、主体和结尾的结构。</p><div class="step-bottom"><span>把思路写清楚</span><b>约 8 分钟 ↗</b></div></button>
+    <button class="step-card step-three" data-step="2"><div class="step-top"><span class="step-number">03</span><span class="step-status" id="stepStatus2">待开始</span></div><div class="step-illustration">⌁</div><h4>口语表达</h4><p>减少书面腔，用自然语言讲出完整观点。</p><div class="step-bottom"><span>让表达更自然</span><b>约 3 分钟 ↗</b></div></button>
+    <button class="step-card step-four" data-step="3"><div class="step-top"><span class="step-number">04</span><span class="step-status" id="stepStatus3">待开始</span></div><div class="step-illustration">◉</div><h4>脱稿讲述</h4><p>不依赖完整稿件，围绕核心逻辑自由讲述。</p><div class="step-bottom"><span>练习现场输出</span><b>约 2 分钟 ↗</b></div></button>
+  </div>
+</section>
+<section class="content-grid">
+  <div class="panel prompt-panel">
+    <div class="panel-heading"><div><p class="eyebrow">TODAY'S PROMPT</p><h3>今天，试着回答这个问题</h3></div><span class="pill">热身练习</span></div>
+    <p class="daily-question" id="dailyQuestion">一个人怎样判断，自己是在独立思考，还是只是在重复自己认同的信息？</p>
+    <div class="prompt-footer"><span>没有标准答案，先说出你的真实判断。</span><button class="text-button" id="promptStart">用这个问题练习 ↗</button></div>
+  </div>
+  <div class="panel timer-panel">
+    <div class="panel-heading"><div><p class="eyebrow">FOCUS TIMER</p><h3>专注表达</h3></div><span class="timer-label">不打断思路</span></div>
+    <div class="timer-display" id="timerDisplay">03:00</div>
+    <div class="timer-presets"><button data-minutes="1">1 分钟</button><button class="selected" data-minutes="3">3 分钟</button><button data-minutes="5">5 分钟</button></div>
+    <div class="timer-controls"><button class="timer-main" id="timerToggle">开始计时</button><button class="timer-reset" id="timerReset" title="重置">↺</button></div>
+  </div>
+</section>
+<section class="section-block" id="records">
+  <div class="section-title"><div><p class="eyebrow">YOUR PROGRESS</p><h3>练习轨迹</h3><p class="section-desc">只展示你真实保存的练习，不预填历史成绩。</p></div><button class="outline-button" id="exportData">导出我的记录 ↓</button></div>
+  <div class="progress-panel panel">
+    <div class="progress-summary"><div><small>最近 7 天</small><strong id="recentCount">0 <em>次练习</em></strong></div><p id="progressHint">完成第一次练习后，这里会出现你的训练轨迹。</p></div>
+    <div class="week-bars" id="weekBars"></div>
+  </div>
+  <div class="records-list panel"><div class="panel-heading"><div><p class="eyebrow">RECENT SESSIONS</p><h3>最近练习</h3></div><span class="muted-label" id="recordTotal">0 条记录</span></div><div id="recordList" class="empty-records"><span>✎</span><strong>你的第一条练习记录，等待在这里出现。</strong><p>完成任意一个阶段，保存练习内容即可留下记录。</p></div></div>
+</section>
+<section class="section-block" id="library">
+  <div class="section-title"><div><p class="eyebrow">IDEA LIBRARY</p><h3>自媒体选题仓库</h3><p class="section-desc">把值得继续讨论的观点，慢慢整理成未来可以发布的内容。</p></div><button class="outline-button" id="addIdea">＋ 添加选题</button></div>
+  <div class="library-toolbar"><div class="filter-tabs"><button class="active" data-filter="all">全部</button><button data-filter="想法">灵感想法</button><button data-filter="待创作">待创作</button><button data-filter="已完成">已完成</button></div><span class="muted-label" id="ideaCount">0 个选题</span></div>
+  <div class="idea-grid" id="ideaGrid"><div class="idea-empty">这里将收纳你从训练中生长出来的选题。</div></div>
+</section>
+<footer class="footer"><span>表达训练场 · YOUR VOICE, YOUR IDEAS</span><span>把每一次练习，变成下一次表达的底气。</span></footer>
+</main>
+</div>
+<div class="modal-backdrop" id="practiceModal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <button class="modal-close" data-close>×</button><p class="eyebrow" id="modalEyebrow">STEP 01 · THINK</p><h2 id="modalTitle">观点组织</h2><p class="modal-intro" id="modalIntro"></p>
+  <div class="example-box"><strong>练习提示</strong><p id="modalPrompt"></p><div class="example-text" id="modalExample"></div></div>
+  <label class="field-label" for="practiceText">写下你的思考 / 讲述提纲</label><textarea id="practiceText" rows="7" placeholder="先写下最真实的想法，不必追求完美……"></textarea>
+  <div class="record-extra"><label class="field-label" for="audioLink">录音链接（选填）</label><input id="audioLink" type="url" placeholder="粘贴云盘或录音文件链接"><label class="field-label" for="reflection">练习复盘（选填）</label><textarea id="reflection" rows="2" placeholder="这次哪里说得清楚？下一次最想改进什么？"></textarea></div>
+  <div class="self-rating"><strong>快速自评</strong><div class="rating-row"><label for="ratingClarity">逻辑清晰</label><input id="ratingClarity" type="range" min="1" max="5" value="3"><b id="ratingClarityValue">3/5</b></div><div class="rating-row"><label for="ratingNatural">表达自然</label><input id="ratingNatural" type="range" min="1" max="5" value="3"><b id="ratingNaturalValue">3/5</b></div><div class="rating-row"><label for="ratingConfidence">表达自信</label><input id="ratingConfidence" type="range" min="1" max="5" value="3"><b id="ratingConfidenceValue">3/5</b></div></div>
+  <div class="modal-actions"><button class="outline-button" data-close>稍后再写</button><button class="save-button" id="savePractice">保存本次练习</button></div>
+</section></div>
+<div class="modal-backdrop" id="ideaModal" aria-hidden="true"><section class="modal compact-modal" role="dialog" aria-modal="true"><button class="modal-close" data-close>×</button><p class="eyebrow">SAVE AN IDEA</p><h2>收下一条灵感</h2><label class="field-label" for="ideaTitle">选题标题</label><input id="ideaTitle" placeholder="例如：为什么知道很多道理，仍然很难行动？"><label class="field-label" for="ideaNote">核心观点 / 想继续探索的方向</label><textarea id="ideaNote" rows="4" placeholder="记下你真正想讨论的部分……"></textarea><label class="field-label" for="ideaStatus">当前状态</label><select id="ideaStatus"><option>想法</option><option>待创作</option><option>已完成</option></select><div class="modal-actions"><button class="outline-button" data-close>取消</button><button class="save-button" id="saveIdea">保存选题</button></div></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
